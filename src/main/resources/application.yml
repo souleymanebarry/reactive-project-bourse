@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: reactive-project-bourse
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/bourse_db
+
+remote:
+  service:
+    base-url: http://localhost:8082/api/v1
