@@ -1,4 +1,4 @@
-package com.barry.bourse.reactiveprojectbourse.controllers;
+package com.barry.bourse.reactiveprojectbourse.controllers.rest;
 
 import com.barry.bourse.reactiveprojectbourse.dtos.CompanyDTO;
 import com.barry.bourse.reactiveprojectbourse.mappers.CompanyMapper;

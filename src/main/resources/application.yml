@@ -5,6 +5,16 @@ spring:
     mongodb:
       uri: mongodb://localhost:27017/bourse_db
 
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+  web:
+    resources:
+      cache:
+        period: 0
+
 remote:
   service:
     base-url: http://localhost:8082/api/v1

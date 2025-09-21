@@ -4,7 +4,7 @@ import com.barry.bourse.reactiveprojectbourse.models.Transaction;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-public interface TransactionService {
+public interface TransactionService  {
 
     Flux<Transaction> findAllTransactions();
 

@@ -92,7 +92,7 @@ public class TransactionServiceImpl implements TransactionService {
                     }));
                     return Flux.zip(interval, transactionFlux)
                             .map(Tuple2::getT2);
-                });
+                }).share();
     }
 
 }
