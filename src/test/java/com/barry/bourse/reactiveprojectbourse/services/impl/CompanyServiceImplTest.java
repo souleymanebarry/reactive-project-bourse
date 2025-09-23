@@ -187,9 +187,11 @@ class CompanyServiceImplTest {
     void shouldUpdateCompanyWhenIdAndCompanyAreValid() {
         // given
         String companyId = "AXA";
+        Company existingCompany = new Company(companyId, "OLD_NAME", 1000.0);
         Company companyToUpdate = new Company(null, "AXA SERVICES", 1300.8678541);
         Company updatedCompany = new Company(companyId, "AXA SERVICES", 1300.8678541);
 
+        when(companyRepository.findById(companyId)).thenReturn(Mono.just(existingCompany));
         when(companyRepository.save(any(Company.class))).thenReturn(Mono.just(updatedCompany));
 
         // when
@@ -198,14 +200,35 @@ class CompanyServiceImplTest {
         // then
         StepVerifier.create(result)
                 .assertNext(company -> {
-                    assertThat(company.getId()).isEqualTo(companyId); // verifies that the ID has been correctly defined
+                    assertThat(company.getId()).isEqualTo(companyId);
                     assertThat(company.getName()).isEqualTo(companyToUpdate.getName());
                     assertThat(company.getPrice()).isEqualTo(companyToUpdate.getPrice());
                 })
                 .verifyComplete();
 
         // verify
+        verify(companyRepository, times(1)).findById(companyId);
         verify(companyRepository, times(1)).save(any(Company.class));
+        verifyNoMoreInteractions(companyRepository);
+    }
+
+    @Test
+    void shouldThrowExceptionWhenUpdatingNonExistingCompany() {
+        String companyId = "UNKNOWN";
+        Company companyToUpdate = new Company(null, "AXA SERVICES", 1300.0);
+
+        when(companyRepository.findById(companyId)).thenReturn(Mono.empty());
+
+        Mono<Company> result = companyService.updateCompany(companyId, companyToUpdate);
+
+        StepVerifier.create(result)
+                .expectErrorSatisfies(error -> assertThat(error)
+                        .isInstanceOf(CompanyNotFoundException.class)
+                        .hasMessageContaining("Company not found with id: " + companyId))
+                .verify();
+
+        verify(companyRepository, times(1)).findById(companyId);
+        verify(companyRepository, never()).save(any());
     }
 
 

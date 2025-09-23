@@ -56,8 +56,12 @@ public class CompanyServiceImpl implements CompanyService {
 
     @Override
     public Mono<Company> updateCompany(String id, Company company) {
-        company.setId(id);
-        return companyRepository.save(company);
+        return  companyRepository.findById(id)
+                .switchIfEmpty(Mono.error(new CompanyNotFoundException(id)))
+                .flatMap(existing -> {
+                    company.setId(id);
+                    return companyRepository.save(company);
+                });
     }
 
     public Mono<Company> patchCompanyDetails(String id, Company patchCompany) {
