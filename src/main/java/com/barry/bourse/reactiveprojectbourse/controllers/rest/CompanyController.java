@@ -41,7 +41,7 @@ public class CompanyController {
     }
 
     @PostMapping
-    public Mono<CompanyDTO> saveCompany(@RequestBody CompanyDTO companyDto) {
+    public Mono<CompanyDTO> createCompany(@RequestBody CompanyDTO companyDto) {
         Company company = companyMapper.companyDtoToCompany(companyDto);
         return companyService.saveCompany(company)
                 .map(companyMapper::companyToCompanyDto);
